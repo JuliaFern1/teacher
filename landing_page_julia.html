@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский для IT — Юля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#3E5A48;
+    --pine-deep:#2C4136;
+    --sage:#A9BB94;
+    --sage-deep:#7E9470;
+    --bg:#FBFAF6;
+    --bg-mint:#EFF3EA;
+    --bg-cream:#F6F2E8;
+    --text:#222B25;
+    --text-soft:#647063;
+    --border:#E2E2D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  h1,h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--text);
+    line-height:1.2;
+  }
+  h3{font-family:'Inter',sans-serif;font-weight:600;color:var(--text);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 1.5rem;}
+  section{padding:4rem 0;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:0.1s;}
+  .reveal-delay-2{transition-delay:0.2s;}
+  .reveal-delay-3{transition-delay:0.3s;}
+
+  /* HERO */
+  .hero{background:var(--bg);padding-top:4.5rem;padding-bottom:3rem;}
+  .hero-grid{display:flex;align-items:center;gap:2.5rem;}
+  .hero-text{flex:1;min-width:0;}
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    background:var(--bg-mint);
+    border-radius:999px;
+    padding:6px 16px;
+    margin-bottom:1.5rem;
+  }
+  .hero h1{font-size:36px;margin-bottom:1rem;}
+  .hero p{font-size:18px;color:var(--text-soft);max-width:480px;}
+  .hero-art{flex-shrink:0;width:140px;height:140px;}
+
+  /* BIO */
+  .bio{background:var(--bg-mint);}
+  .bio-grid{display:flex;gap:2rem;align-items:flex-start;}
+  .bio-photo{
+    flex-shrink:0;
+    width:96px;height:96px;border-radius:50%;
+    background:var(--bg-cream);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--border);
+  }
+  .bio-text h2{font-size:26px;margin-bottom:0.9rem;}
+  .bio-text p{font-size:16px;color:var(--text-soft);margin-bottom:0.9rem;}
+  .bio-text p:last-child{margin-bottom:0;}
+  .bio-text strong{color:var(--text);font-weight:600;}
+
+  /* FEATURES */
+  .features{background:var(--bg);}
+  .features h2{font-size:26px;margin-bottom:2.4rem;text-align:left;}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2rem;}
+  .feature-icon{margin-bottom:1rem;}
+  .feature-icon svg{width:36px;height:36px;stroke:var(--pine);}
+  .feature h3{font-size:16px;margin-bottom:0.4rem;}
+  .feature p{font-size:14.5px;color:var(--text-soft);}
+
+  /* STEPS */
+  .steps{background:var(--bg-cream);}
+  .steps h2{font-size:26px;margin-bottom:2.4rem;}
+  .step-list{position:relative;padding-left:18px;}
+  .step-list::before{
+    content:"";position:absolute;left:18px;top:18px;bottom:18px;width:1px;
+    background:var(--border);
+  }
+  .step{
+    display:flex;gap:1.25rem;align-items:flex-start;
+    padding:0 0 2rem 0;
+    position:relative;
+  }
+  .step:last-child{padding-bottom:0;}
+  .step-num{
+    flex-shrink:0;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--pine);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;font-size:16px;
+    position:relative;z-index:1;
+    margin-left:-18px;
+  }
+  .step-text{padding-top:6px;}
+  .step-text strong{display:block;font-size:16px;margin-bottom:0.3rem;color:var(--text);font-family:'Inter',sans-serif;font-weight:600;}
+  .step-text p{font-size:15px;color:var(--text-soft);margin:0;}
+
+  /* CTA */
+  .cta{background:var(--bg);text-align:center;}
+  .cta h2{font-size:28px;margin-bottom:0.75rem;}
+  .cta p{font-size:16px;color:var(--text-soft);margin-bottom:2rem;}
+  .buttons{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:999px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:15px;
+    text-decoration:none;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--pine);color:#fff;}
+  .btn-primary:hover{background:var(--pine-deep);}
+  .btn-secondary{background:var(--bg-mint);color:var(--pine-deep);border:1px solid var(--border);}
+
+  @media (max-width:600px){
+    .feature-grid{grid-template-columns:1fr;}
+    .bio-grid{flex-direction:column;align-items:flex-start;}
+    .hero-grid{flex-direction:column-reverse;gap:1.5rem;}
+    .hero-art{width:100px;height:100px;}
+    .hero h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow reveal">Английский для IT-специалистов</span>
+      <h1 class="reveal reveal-delay-1">Хотите продвинуться в карьере с помощью английского?</h1>
+      <p class="reveal reveal-delay-2">Понимаю, как устроена ваша работа — и помогу заговорить так, чтобы это было видно.</p>
+    </div>
+    <div class="hero-art reveal reveal-delay-1" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="14" width="80" height="54" rx="6"></rect>
+        <path d="M24 32l10 8-10 8" stroke="var(--sage-deep)"></path>
+        <path d="M44 48h16"></path>
+        <path d="M30 80c8-6 32-6 40 0" stroke="var(--sage-deep)"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="bio">
+  <div class="wrap bio-grid">
+    <div class="bio-photo reveal" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7E9470" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+      </svg>
+    </div>
+    <div class="bio-text reveal reveal-delay-1">
+      <h2>Привет, я Юля</h2>
+      <p>Я помогаю IT-специалистам достигать их целей: устроиться на лучшую работу, переехать за границу, путешествовать и уверенно работать на английском. Сейчас мои ученики живут по всему миру.</p>
+      <p>Преподаю английский <strong>8 лет</strong>, и почти все мои студенты — IT-специалисты.</p>
+      <p>В прошлом я работала фриланс-художником — делала графику для видеоигр и работала с клиентами из США и Великобритании. Ещё запустила несколько собственных приложений на no-code платформах.</p>
+      <p>Этот опыт помогает мне понимать своих студентов — и строить занятия так, чтобы они действительно работали.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <h2 class="reveal">Как я делаю занятия эффективными</h2>
+    <div class="feature-grid">
+
+      <div class="feature reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5c0 4.14-4.03 7.5-9 7.5-1.06 0-2.07-.15-3-.43L3 21l1.18-3.54C3.44 16.2 3 14.9 3 13.5 3 9.36 7.03 6 12 6s9 3.36 9 5.5z"></path>
+            <path d="M9.5 13.5l-2-2 2-2M14.5 9.5l2 2-2 2"></path>
+          </svg>
+        </div>
+        <h3>Реальные рабочие задачи</h3>
+        <p>Как говорить на митинге, давать фидбек, объяснять задачи, делать апдейты, просить о повышении.</p>
+      </div>
+
+      <div class="feature reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+            <path d="M9 20h6M12 17v3"></path>
+            <path d="M7 9l3 2-3 2M13 13h3"></path>
+          </svg>
+        </div>
+        <h3>Удобная платформа</h3>
+        <p>Понятный интерфейс, разнообразные задания, личный словарь с короткими тренировками — всё доступно с любого устройства.</p>
+      </div>
+
+      <div class="feature reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 10h6M8 13h4"></path>
+            <path d="M3 9.5C3 7 5 5 7.5 5h2c2 0 3 1.2 3 1.2S13.5 5 15.5 5h1C19 5 21 7 21 9.5c0 4-5 7.5-9 9.5-4-2-9-5.5-9-9.5z"></path>
+          </svg>
+        </div>
+        <h3>Мотивация, поддержка и обратная связь</h3>
+        <p>Для меня важен ваш результат.</p>
+      </div>
+
+      <div class="feature reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19c4-10 8 4 12-6"></path>
+            <circle cx="4" cy="19" r="1.6" fill="var(--pine)" stroke="none"></circle>
+            <circle cx="20" cy="11" r="1.6" fill="var(--sage-deep)" stroke="none"></circle>
+          </svg>
+        </div>
+        <h3>Персональная программа</h3>
+        <p>Не шаблон, а план, составленный конкретно под вас, ваш уровень, цели и возможности.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2 class="reveal">Как получить свою персональную программу</h2>
+
+    <div class="step-list">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Напишите и пришлите голосовое</strong>
+          <p>Пара минут о себе и своих целях, как получится.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Я послушаю и отвечу лично</strong>
+          <p>8 лет опыта помогают мне быстро понять, что именно мешает и куда двигаться именно вам.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Открою доступ к платформе</strong>
+          <p>С материалами под вашу ситуацию, и дальше вы уже не будете идти в одиночку.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="reveal">Готовы начать?</h2>
+    <p class="reveal reveal-delay-1">Буду рада вас услышать — напишите мне прямо сейчас, это бесплатно и ни к чему не обязывает.</p>
+    <div class="buttons reveal reveal-delay-2">
+      <a href="#" class="btn btn-primary">Telegram</a>
+      <a href="#" class="btn btn-secondary">ВКонтакте</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.15});
+  els.forEach(function(el){ io.observe(el); });
+</script>
+
+</body>
+</html>
